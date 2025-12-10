@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Couleur principale: #2596BE (bleu cyan) */
+    /* Couleur secondaire: #F9CF00 (jaune) */
+    /* Couleur neutre: #7A7A7A (gris) */
+    /* Couleur hover: #E5E7EB (gris clair) */
+    
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 195 68% 44%; /* #2596BE */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 48 98% 49%; /* #F9CF00 */
+    --secondary-foreground: 0 0% 10%;
+    --muted: 220 14% 96%; /* #F3F4F6 - pour selected */
+    --muted-foreground: 0 0% 48%; /* #7A7A7A */
+    --accent: 220 13% 91%; /* #E5E7EB - pour hover */
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%; /* #E5E7EB */
+    --input: 220 13% 91%;
+    --ring: 195 68% 44%; /* #2596BE */
+    --radius: 0.5rem;
+    --chart-1: 195 68% 44%; /* #2596BE */
+    --chart-2: 48 98% 49%; /* #F9CF00 */
+    --chart-3: 0 0% 48%; /* #7A7A7A */
+    --chart-4: 195 68% 64%;
+    --chart-5: 48 98% 69%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 195 68% 54%; /* #2596BE plus clair */
+    --primary-foreground: 0 0% 10%;
+    --secondary: 48 98% 59%; /* #F9CF00 plus clair */
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 20%; /* selected en dark mode */
+    --muted-foreground: 0 0% 65%; /* #7A7A7A plus clair */
+    --accent: 0 0% 25%; /* hover en dark mode */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 195 68% 54%;
+    --chart-1: 195 68% 54%;
+    --chart-2: 48 98% 59%;
+    --chart-3: 0 0% 65%;
+    --chart-4: 195 68% 74%;
+    --chart-5: 48 98% 79%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .hover-lift {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Styles pour l'éditeur Tiptap */
+.ProseMirror {
+  outline: none;
+}
+
+.ProseMirror p {
+  margin: 0.5rem 0;
+}
+
+.ProseMirror p:first-child {
+  margin-top: 0;
+}
+
+.ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.ProseMirror li {
+  margin: 0.25rem 0;
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: hsl(var(--muted-foreground));
+}
+
+.ProseMirror code {
+  background-color: hsl(var(--muted));
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-family: monospace;
+}
+
+.ProseMirror a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ProseMirror a:hover {
+  color: hsl(var(--primary));
+  opacity: 0.8;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.ProseMirror img.ProseMirror-selectednode {
+  outline: 3px solid hsl(var(--primary));
+}
+
